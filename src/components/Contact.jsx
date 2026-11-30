@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp, FaRegCopy } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaWhatsapp, FaRegCopy } from "react-icons/fa";
 import { SectionHeader } from "./Shared";
 import { perfil } from "../data/content";
 
@@ -59,14 +59,6 @@ export default function Contact() {
               className="flex items-center gap-2 text-white/80 hover:text-neoncyan link-underline w-fit"
             >
               <FaLinkedin /> LinkedIn ↗
-            </a>
-            <a
-              href={perfil.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-white/80 hover:text-neoncyan link-underline w-fit"
-            >
-              <FaInstagram /> Instagram ↗
             </a>
           </div>
 

@@ -20,7 +20,6 @@ export const perfil = {
   email: "gabrielricardes16@gmail.com",
   linkedin: "https://www.linkedin.com/in/gabriel-ricardes-578902214/",
   github: "https://github.com/Gaburiiru",
-  instagram: "https://www.instagram.com/g___a___b___o/",
   experienciaTexto: "2 años y 8 meses",
   bio: `Soy Gabriel, o Gabo para los amigos (y ahora vos). Programo cosas para la web y para Android,
   y en algún punto del camino me terminé enamorando de Clean Architecture, MVVM y de hacer que las

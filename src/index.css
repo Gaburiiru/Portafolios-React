@@ -105,17 +105,18 @@ body {
   mask-image: linear-gradient(to bottom, transparent 40%, black 45%);
 }
 
-/* En el celular el sol queda detrás del nombre y del texto: se achica, baja y se apaga un poco */
+/* ---------- Escena del hero (la misma que la cabecera del README) ---------- */
+.retro-scene .scene-stars circle { fill: #e8e2ff; animation: twinkle 3s ease-in-out infinite; }
+.retro-scene .scene-stars circle:nth-child(2n) { animation-delay: 1s; }
+.retro-scene .scene-stars circle:nth-child(3n) { animation-delay: 2s; }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.9; } }
+.retro-scene .scene-halo { transform-origin: 600px 400px; animation: sunPulse 4s ease-in-out infinite; }
+@keyframes sunPulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.06); } }
+.retro-scene .scene-rows { animation: floorRun 0.7s linear infinite; }
+@keyframes floorRun { to { transform: translateY(8px); } }
+/* En el celular el sol se achica sobre su propio centro, para que entre entero y centrado */
 @media (max-width: 639px) {
-  .hero-sun {
-    width: 240px;
-    height: 240px;
-    top: auto;
-    bottom: 22%;
-    left: 70%;
-    /* filter y no opacity: la animación flicker ya controla la opacidad */
-    filter: brightness(0.6);
-  }
+  .retro-scene .scene-sun { transform-origin: 600px 540px; transform: scale(0.62); }
 }
 
 /* Velo oscuro detrás del texto del hero para que se lea sobre el sol */
@@ -123,43 +124,43 @@ body {
   background: radial-gradient(ellipse 60% 70% at 25% 50%, rgba(10, 3, 22, 0.75), transparent 70%);
 }
 
-/* ---------- Glitch title ---------- */
+/* ---------- Glitch title ----------
+   El mismo que la cabecera del README: letras blancas con una copia cian y otra magenta
+   apenas corridas detrás, brillo cian y un glitch corto cada 5 segundos. */
 .glitch {
   position: relative;
+  isolation: isolate;
   color: #fff;
-  text-shadow: 0 0 12px rgba(5,217,232,0.5);
+  text-shadow: 0 0 14px rgba(5, 217, 232, 0.55);
+  animation: glitchWhite 5s steps(1) infinite;
 }
 .glitch::before,
 .glitch::after {
   content: attr(data-text);
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  overflow: hidden;
-  background: transparent;
+  inset: 0;
+  z-index: -1;
+  text-shadow: none;
+  opacity: 0.9;
 }
-.glitch::before {
-  color: #05d9e8;
-  clip-path: inset(0 0 60% 0);
-  animation: glitchTop 3.5s infinite linear alternate-reverse;
+.glitch::before { color: #05d9e8; animation: glitchCyan 5s steps(1) infinite; }
+.glitch::after { color: #ff2bd6; animation: glitchMagenta 5s steps(1) infinite; }
+@keyframes glitchCyan {
+  0%, 100% { transform: translate(-3px, 0); clip-path: none; }
+  90% { transform: translate(-9px, 2px); clip-path: inset(10% 0 55% 0); }
+  92% { transform: translate(6px, -2px); clip-path: inset(60% 0 8% 0); }
+  94% { transform: translate(-3px, 0); clip-path: none; }
 }
-.glitch::after {
-  color: #ff2bd6;
-  clip-path: inset(60% 0 0 0);
-  animation: glitchBottom 2.7s infinite linear alternate-reverse;
+@keyframes glitchMagenta {
+  0%, 100% { transform: translate(3px, 0); clip-path: none; }
+  90% { transform: translate(9px, -2px); clip-path: inset(50% 0 20% 0); }
+  92% { transform: translate(-6px, 2px); clip-path: inset(5% 0 70% 0); }
+  94% { transform: translate(3px, 0); clip-path: none; }
 }
-@keyframes glitchTop {
-  0%, 92%, 100% { transform: translate(0, 0); }
-  93% { transform: translate(-3px, -1px); }
-  95% { transform: translate(3px, 1px); }
-  97% { transform: translate(-2px, 1px); }
-}
-@keyframes glitchBottom {
-  0%, 90%, 100% { transform: translate(0, 0); }
-  91% { transform: translate(3px, 1px); }
-  94% { transform: translate(-3px, -1px); }
-  98% { transform: translate(2px, -1px); }
+@keyframes glitchWhite {
+  0%, 100% { transform: none; }
+  91% { transform: translate(2px, 0) skewX(-6deg); }
+  93% { transform: none; }
 }
 
 /* ---------- Section labels ---------- */
@@ -233,6 +234,60 @@ body {
   100% { transform: scaleY(0.45); }
 }
 
+/* ---------- Botones sólidos ----------
+   Todos con la misma forma: esquinas cortadas en diagonal, relleno sólido y un brillo
+   que cruza el botón al pasar el mouse. Sin bordes transparentes ni halos. */
+@layer components {
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden font-mono text-sm font-bold uppercase tracking-widest select-none;
+    padding: 0.8rem 1.4rem;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    pointer-events: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover::after { transform: translateX(120%) skewX(-20deg); transition: transform 0.6s ease; }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 2px solid #f9f002; outline-offset: 3px; }
+
+  .btn-primary { @apply bg-neonpink text-void; }
+  .btn-primary:hover { @apply bg-[#ff5fe0]; }
+
+  .btn-secondary { @apply bg-panel text-neoncyan; box-shadow: inset 3px 0 0 #05d9e8; }
+  .btn-secondary:hover { @apply bg-neoncyan text-void; }
+
+  .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.7rem; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+
+  /* Botón de solo ícono (redes, +/–): se usa junto con .btn */
+  .btn-icon {
+    @apply bg-panel text-neoncyan;
+    padding: 0;
+    width: 2.9rem;
+    height: 2.9rem;
+    font-size: 1.1rem;
+  }
+  .btn-icon:hover { @apply bg-neoncyan text-void; }
+
+  /* Selector de pestañas: una barra sólida con la opción elegida rellena */
+  .segmented {
+    @apply inline-flex p-1 gap-1 bg-panel font-mono text-sm tracking-widest;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .segmented > button {
+    @apply px-5 py-2 text-white/55 transition-colors;
+    clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  }
+  .segmented > button:hover { @apply text-white bg-white/5; }
+  .segmented > button[aria-selected="true"] { @apply bg-neonpink text-void font-bold; }
+}
+
 /* ---------- HUD corners: aparecen al pasar el mouse ---------- */
 .hud-corners::after {
   content: "";
@@ -277,7 +332,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .group:hover .card-media::after { animation: none; opacity: 0; }
-  .glitch::before, .glitch::after, .marquee-track, .grid-floor, .animate-flicker, .equalizer > span { animation: none; }
+  .glitch, .glitch::before, .glitch::after, .marquee-track, .grid-floor, .animate-flicker, .equalizer > span,
+  .retro-scene .scene-stars circle, .retro-scene .scene-halo, .retro-scene .scene-rows { animation: none; }
 }
 
 /* ---------- Ambient background sun (blurred, always present) ---------- */

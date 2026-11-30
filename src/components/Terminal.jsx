@@ -198,11 +198,11 @@ export default function Terminal() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Abrir la terminal"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 font-mono text-xs p-3 sm:px-4 rounded-full bg-void/90 backdrop-blur border border-neonpink/60 text-neonpink shadow-neonpink hover:bg-neonpink hover:text-void transition"
+        className="fixed bottom-5 right-5 z-40 btn btn-sm btn-primary"
       >
         <FaTerminal size={14} />
         <span className="hidden sm:inline">abrí la terminal</span>
-        <kbd className="hidden sm:inline border border-current/40 rounded px-1 text-[10px] opacity-70">~</kbd>
+        <kbd className="hidden sm:inline bg-void/25 px-1 text-[10px]">~</kbd>
       </button>
 
       {open && (
