@@ -45,7 +45,7 @@ export default function Nav() {
         <a
           href="/Gabriel_Ricardes_CV.pdf"
           download
-          className="hidden xl:flex items-center gap-2 text-xs font-mono border border-neonpink/60 text-neonpink px-3 py-2 rounded hover:bg-neonpink/10 hover:shadow-neonpink transition"
+          className="hidden xl:inline-flex btn btn-primary btn-sm"
         >
           <FaDownload size={12} /> CV
         </a>
@@ -74,7 +74,7 @@ export default function Nav() {
           <a
             href="/Gabriel_Ricardes_CV.pdf"
             download
-            className="text-sm font-mono border border-neonpink/60 text-neonpink px-3 py-2 rounded w-fit"
+            className="btn btn-primary btn-sm w-fit"
           >
             ↓ Descargar CV
           </a>

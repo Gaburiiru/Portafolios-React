@@ -41,15 +41,15 @@ function CardMedia({ image, title }) {
 
 function CardLink({ href, icon, label, tone }) {
   const tones = {
-    cyan: "border-neoncyan/50 text-neoncyan hover:bg-neoncyan hover:text-void",
-    pink: "border-neonpink/50 text-neonpink hover:bg-neonpink hover:text-void",
+    cyan: "btn-secondary",
+    pink: "btn-primary",
   };
   return (
     <a
       href={withProtocol(href)}
       target="_blank"
       rel="noreferrer"
-      className={`flex items-center gap-1.5 px-3 py-1.5 rounded border font-mono text-xs tracking-widest transition ${tones[tone]}`}
+      className={`btn btn-sm ${tones[tone]}`}
     >
       {icon} {label}
     </a>
@@ -99,18 +99,13 @@ export default function Projects() {
     <section id="proyectos" className="relative max-w-6xl mx-auto px-5 py-20 sm:py-28">
       <SectionHeader index={3} subtitle="PROYECTOS" title="COSAS QUE CONSTRUÍ" />
 
-      <div role="tablist" className="flex gap-3 mb-10 font-mono text-sm">
+      <div role="tablist" className="segmented mb-10">
         {TABS.map((t) => (
           <button
             key={t.key}
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2 rounded-full border transition ${
-              tab === t.key
-                ? "border-neonpink text-neonpink bg-neonpink/10 shadow-neonpink"
-                : "border-white/15 text-white/50 hover:border-neoncyan/50 hover:text-neoncyan"
-            }`}
           >
             {t.label}
           </button>

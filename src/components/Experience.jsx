@@ -14,7 +14,7 @@ function ProyectoDigicard({ proyecto, defaultOpen }) {
         <h4 className="font-display text-lg sm:text-xl text-white group-hover:text-neoncyan transition">
           {proyecto.nombre}
         </h4>
-        <span className="shrink-0 w-8 h-8 grid place-items-center rounded border border-neonpink/50 text-neonpink font-mono text-lg leading-none group-hover:bg-neonpink group-hover:text-void transition">
+        <span aria-hidden className="shrink-0 w-8 h-8 grid place-items-center bg-panel text-neonpink font-mono text-lg leading-none group-hover:bg-neonpink group-hover:text-void transition" style={{ clipPath: "polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)" }}>
           {open ? "–" : "+"}
         </span>
       </button>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope, FaDownload } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
 import { Marquee, Equalizer } from "./Shared";
+import RetroScene from "./RetroScene";
 import { perfil, personal } from "../data/content";
 
 const ROLES = [
@@ -89,9 +90,7 @@ export default function Hero() {
     <section id="top" className="relative min-h-screen flex flex-col overflow-hidden">
       {/* Fondo synthwave */}
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#150a2e] via-[#0a0316] to-[#0a0316]" />
-        <div className="sun hero-sun animate-flicker" />
-        <div className="grid-floor" />
+        <RetroScene />
         <div className="hero-scrim absolute inset-0" />
       </div>
 
@@ -121,31 +120,31 @@ export default function Hero() {
           <a
             href="/Gabriel_Ricardes_CV.pdf"
             download
-            className="flex items-center gap-2 font-mono text-sm px-5 py-3 rounded bg-neonpink text-void font-bold hover:shadow-neonpink transition shadow-neon"
+            className="btn btn-primary"
           >
             <FaDownload /> Descargar CV
           </a>
           <a
             href="#proyectos"
-            className="font-mono text-sm px-5 py-3 rounded border border-neoncyan/60 bg-void/60 text-neoncyan hover:bg-neoncyan/10 hover:shadow-neoncyan transition"
+            className="btn btn-secondary"
           >
             Ver proyectos
           </a>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <SocialBtn href={perfil.github} label="GitHub"><FaGithub /></SocialBtn>
           <SocialBtn href={perfil.linkedin} label="LinkedIn"><FaLinkedin /></SocialBtn>
-          <SocialBtn href={perfil.instagram} label="Instagram"><FaInstagram /></SocialBtn>
           <button
             onClick={copyEmail}
             aria-label="Copiar email"
-            className="w-11 h-11 grid place-items-center rounded-full border border-neoncyan/50 text-neoncyan hover:bg-neoncyan/10 hover:shadow-neoncyan transition"
+            title="Copiar email"
+            className="btn btn-icon"
           >
             <FaEnvelope />
           </button>
           {copied && (
-            <span className="font-mono text-xs text-neongreen border border-neongreen/40 px-2 py-1 rounded">
+            <span role="status" className="font-mono text-xs text-neongreen">
               email copiado ✓
             </span>
           )}
@@ -200,7 +199,8 @@ function SocialBtn({ href, label, children }) {
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="w-11 h-11 grid place-items-center rounded-full border border-neonpink/50 text-neonpink hover:bg-neonpink/10 hover:shadow-neonpink transition"
+      title={label}
+      className="btn btn-icon"
     >
       {children}
     </a>

@@ -55,7 +55,7 @@ const DECRYPT_FRAME_MILLIS = 35;
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Muestra el texto "descifrándose" letra por letra la primera vez que el elemento entra en pantalla. */
+/** Muestra el texto "descifrándose" letra por letra cada vez que el elemento vuelve a entrar en pantalla. */
 function useDecrypt(text) {
   const ref = useRef(null);
   const [shown, setShown] = useState(text);
@@ -68,7 +68,7 @@ function useDecrypt(text) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        observer.disconnect();
+        clearInterval(timer);
         const started = performance.now();
         timer = setInterval(() => {
           const progress = Math.min(1, (performance.now() - started) / DECRYPT_MILLIS);
