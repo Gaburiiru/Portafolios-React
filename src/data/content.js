@@ -10,6 +10,11 @@ import apiReactTienda from "../assets/proyectos/api-react-tienda.jpg";
 import apiReactClima from "../assets/proyectos/api-react-clima.jpg";
 import gamesBreak from "../assets/proyectos/games-break.jpg";
 import apiMapaReact from "../assets/proyectos/api-mapa-react.jpg";
+import capricho from "../assets/proyectos/capricho.jpg";
+import cuidaTuBolsillo from "../assets/proyectos/cuida-tu-bolsillo.jpg";
+import melodya from "../assets/proyectos/melodya.jpg";
+import pawFinder from "../assets/proyectos/paw-finder.jpg";
+import solidar from "../assets/proyectos/solidar.jpg";
 
 export const perfil = {
   nombre: "Gabriel Ricardes",
@@ -91,7 +96,7 @@ export const proyectosMovil = [
     nombre: "Capricho",
     tecnology: ["Kotlin Multiplatform", "Compose Multiplatform", "Supabase", "Clean Architecture", "IA"],
     type: "Challenge · Android + iOS",
-    image: null,
+    image: capricho,
     url: null,
     git: "https://github.com/Gaburiiru/capricho",
     description:
@@ -102,12 +107,24 @@ export const proyectosMovil = [
     nombre: "Melodya",
     tecnology: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Corrutinas / Flow", "Retrofit"],
     type: "Proyecto final · Android",
-    image: null,
+    image: melodya,
     url: null,
     git: null,
     nota: "Repo privado del equipo · lo muestro en una entrevista",
+    premio: "Premio al mejor proyecto de transferencia tecnológica",
     description:
-      "Proyecto final en equipo: una plataforma para crear canciones a partir de una idea. Trabajo en el cliente Android nativo: arquitectura en capas, sesión cifrada, reproducción en segundo plano, notificaciones y CI con lint y tests.",
+      "Proyecto final en equipo: una plataforma para crear canciones con inteligencia artificial a partir de una idea. Tiene versiones Android, iOS y web; estas capturas son del cliente Android nativo, en el que trabajo: arquitectura en capas, sesión cifrada, reproducción en segundo plano, notificaciones y CI con lint y tests.",
+  },
+  {
+    id: "movil-solidar",
+    nombre: "Solidar",
+    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
+    type: "Prototipo · Android",
+    image: solidar,
+    url: null,
+    git: "https://github.com/Gaburiiru/Solidar",
+    description:
+      "Una red social para proyectos comunitarios, con un estilo a lo Twitter: descubrís proyectos por área y tipo de ayuda, seguís a organizaciones y publicás lo que hacés como voluntario. Es un prototipo con datos de prueba, sin backend: el foco está en la interfaz y la experiencia de uso.",
   },
   {
     id: "movil-1",
@@ -125,7 +142,7 @@ export const proyectosMovil = [
     nombre: "Cuida tu Bolsillo",
     tecnology: ["Kotlin", "Jetpack Compose", "Canvas", "API de divisas"],
     type: "App nativa · Android",
-    image: null,
+    image: cuidaTuBolsillo,
     url: null,
     git: null,
     description:
@@ -136,7 +153,7 @@ export const proyectosMovil = [
     nombre: "Paw Finder",
     tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Firebase", "Google Maps SDK"],
     type: "App nativa · Android",
-    image: null,
+    image: pawFinder,
     url: null,
     git: "https://github.com/Gaburiiru/PawFinder",
     description:

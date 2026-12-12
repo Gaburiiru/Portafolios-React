@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaGithub, FaExternalLinkAlt, FaLock } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaLock, FaTrophy } from "react-icons/fa";
 import { SectionHeader, Badge } from "./Shared";
 import { proyectosWeb, proyectosMovil } from "../data/content";
 
@@ -56,7 +56,7 @@ function CardLink({ href, icon, label, tone }) {
   );
 }
 
-function ProjectCard({ title, kind, image, description, tecnology, url, urlLabel, git, nota }) {
+function ProjectCard({ title, kind, image, description, tecnology, url, urlLabel, git, nota, premio }) {
   return (
     <article className="neon-card hud-corners rounded-xl overflow-hidden group flex flex-col">
       <CardMedia image={image} title={title} />
@@ -67,6 +67,11 @@ function ProjectCard({ title, kind, image, description, tecnology, url, urlLabel
             <span className="shrink-0 mt-1 font-mono text-[10px] text-neonpink/80 uppercase">{kind}</span>
           )}
         </div>
+        {premio && (
+          <p className="flex items-start gap-2 mb-3 font-mono text-[11px] uppercase tracking-wider text-neonyellow">
+            <FaTrophy size={12} className="shrink-0 mt-0.5" /> {premio}
+          </p>
+        )}
         <p className="text-white/60 text-sm leading-relaxed mb-4">{description}</p>
         <div className="flex flex-wrap gap-2 mb-5">
           {tecnology.map((t) => (
@@ -138,6 +143,7 @@ export default function Projects() {
                 urlLabel="APK"
                 git={p.git}
                 nota={p.nota}
+                premio={p.premio}
               />
             ))}
       </div>
