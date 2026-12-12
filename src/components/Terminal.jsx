@@ -207,7 +207,7 @@ export default function Terminal() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
+        <div className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
           <div className="neon-card modal-panel terminal-panel w-full sm:max-w-lg overflow-hidden">
             <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-neoncyan/20 bg-panel/60">
               <p className="flex items-center gap-2.5 font-mono text-xs text-neoncyan tracking-widest">

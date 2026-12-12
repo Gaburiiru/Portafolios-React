@@ -15,6 +15,7 @@ import cuidaTuBolsillo from "../assets/proyectos/cuida-tu-bolsillo.jpg";
 import melodya from "../assets/proyectos/melodya.jpg";
 import pawFinder from "../assets/proyectos/paw-finder.jpg";
 import solidar from "../assets/proyectos/solidar.jpg";
+import keepYourPets from "../assets/proyectos/keep-your-pets.jpg";
 
 export const perfil = {
   nombre: "Gabriel Ricardes",
@@ -98,68 +99,21 @@ const galeria = (carpeta) =>
     .sort()
     .map((ruta) => galerias[ruta]);
 
-// En el orden en que los fui haciendo
+// Del más nuevo al más viejo
 export const proyectosMovil = [
   {
-    id: "movil-games-break",
-    nombre: "Games Break",
-    type: "Primera app · Android",
-    image: gamesBreak,
-    galeria: galeria("games-break"),
-    git: "https://github.com/Gaburiiru/Mi-primera-APP-Movil",
-    tecnology: ["Java", "XML", "Activities / Fragments", "RecyclerView", "Glide"],
-    resumen: "Mi primera app Android: comprás juegos y elegís con qué tienda pagar según la comisión y el cashback.",
+    id: "movil-capricho",
+    nombre: "Capricho",
+    type: "Challenge · Android + iOS",
+    image: capricho,
+    galeria: galeria("capricho"),
+    git: "https://github.com/Gaburiiru/capricho",
+    tecnology: ["Kotlin Multiplatform", "Compose Multiplatform", "Supabase", "Clean Architecture", "IA"],
+    resumen: "Finanzas sin culpa: antes de darte un gusto, te dice cuánto pesa en tu sueldo y en tus metas.",
     detalle: [
-      "Fue mi primera app Android, hecha con Java y vistas en XML. La idea: armás un carrito de juegos y antes de pagar elegís el intermediario (Steam, Epic Games, Nakama), viendo la comisión y el cashback de cada uno.",
-      "Tiene inicio de sesión y registro, un historial de compras, la biblioteca de juegos con buscador, el carrito, la recarga de saldo y la pantalla de pago. Todo con un CRUD completo.",
-      "Acá aprendí lo básico de Android: Activities y Fragments para navegar, RecyclerView para las listas y Glide para cargar las portadas.",
-    ],
-  },
-  {
-    id: "movil-cuida-tu-bolsillo",
-    nombre: "Cuida tu Bolsillo",
-    type: "App de cursada · Android",
-    image: cuidaTuBolsillo,
-    galeria: galeria("cuida-tu-bolsillo"),
-    git: null,
-    nota: "Proyecto de cursada · sin repo público",
-    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Canvas", "API de divisas"],
-    resumen: "Gastos e ingresos por categoría, con conversión de monedas y un gráfico de dona dibujado a mano.",
-    detalle: [
-      "Mi primera app con Kotlin y Jetpack Compose, hecha para una materia. Después de Games Break, fue el salto de XML a Compose y a los componentes de Material Design.",
-      "Registrás gastos e ingresos, los organizás en categorías con color y ves el total del mes en un gráfico de dona dibujado sobre Canvas. Podés cargar montos en dólares o euros: una API gratuita de cotizaciones los convierte a pesos. En Transacciones queda el historial de todo lo que hiciste.",
-      "La API de cotizaciones ya no responde, así que las capturas son de la app real con datos de ejemplo.",
-    ],
-  },
-  {
-    id: "movil-paw-finder",
-    nombre: "Paw Finder",
-    type: "Proyecto en equipo · Android",
-    image: pawFinder,
-    galeria: galeria("paw-finder"),
-    git: "https://github.com/Gaburiiru/PawFinder",
-    tecnology: ["Kotlin", "Jetpack Compose", "Firebase", "Google Maps SDK", "Hilt", "CameraX"],
-    resumen: "Mascotas perdidas, avistadas y en adopción, en un mapa comunitario con las publicaciones de la zona.",
-    detalle: [
-      "Una app en equipo para la facultad: cada publicación es una mascota perdida, avistada o en adopción, con su ubicación en el mapa. Tocás un marcador y ves la publicación, con datos de la mascota y botones para ir hasta ahí o contactar a quien la publicó.",
-      "Para publicar sacás la foto con la cámara (CameraX), elegís el tipo y la fecha y completás los datos. Un detalle que nos gustó: el detalle se cierra girando el celular, con el giroscopio.",
-      "Por dentro: arquitectura hexagonal, inyección con Hilt, Firebase (Auth con email y Google, Firestore y Storage) y CI con ktlint y tests en cada PR.",
-      "El mapa de las capturas es ilustrativo: la clave de Google Maps del proyecto ya no existe. Lo demás es la app real.",
-    ],
-  },
-  {
-    id: "movil-solidar",
-    nombre: "Solidar",
-    type: "Prototipo · Android",
-    image: solidar,
-    galeria: galeria("solidar"),
-    git: "https://github.com/Gaburiiru/Solidar",
-    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
-    resumen: "Una red social para proyectos comunitarios, con estilo a lo Twitter. Prototipo centrado en la experiencia.",
-    detalle: [
-      "Una red social, pero a beneficio de la gente: en vez de seguir famosos, seguís proyectos comunitarios y organizaciones. La estética es a lo Twitter, para que se sienta familiar.",
-      "En Descubrir buscás proyectos y los filtrás por área y tipo de asistencia (voluntariado, donación…). En el inicio ves lo que publican las organizaciones y otros voluntarios, con likes, comentarios y compartir. Tenés tu perfil con tus publicaciones y podés publicar con foto, personas etiquetadas y ubicación.",
-      "Es un prototipo: todo funciona con datos de prueba, sin backend. El foco está en la interfaz y en que la experiencia de uso sea buena.",
+      "Un challenge con Kotlin Multiplatform: la misma app para Android e iOS, con la lógica y la interfaz compartidas.",
+      "Antes de comprarte algo, cargás cuánto cuesta y Capricho te dice cuánto pesa en tu sueldo y cómo afecta a tus metas de ahorro. También llevás tus gastos, tus metas y gastos compartidos en grupo, y una IA te arma una estrategia para llegar a cada meta.",
+      "Lo acompaña Capi, una mascota en pixel art con 11 estados de ánimo. Funciona sin conexión, usa Supabase como backend y tiene 149 tests.",
     ],
   },
   {
@@ -180,20 +134,83 @@ export const proyectosMovil = [
     ],
   },
   {
-    id: "movil-capricho",
-    nombre: "Capricho",
-    type: "Challenge · Android + iOS",
-    image: capricho,
-    galeria: galeria("capricho"),
-    git: "https://github.com/Gaburiiru/capricho",
-    tecnology: ["Kotlin Multiplatform", "Compose Multiplatform", "Supabase", "Clean Architecture", "IA"],
-    resumen: "Finanzas sin culpa: antes de darte un gusto, te dice cuánto pesa en tu sueldo y en tus metas.",
+    id: "movil-solidar",
+    nombre: "Solidar",
+    type: "Prototipo · Android",
+    image: solidar,
+    galeria: galeria("solidar"),
+    git: "https://github.com/Gaburiiru/Solidar",
+    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
+    resumen: "Una red social para proyectos comunitarios, con estilo a lo Twitter. Prototipo centrado en la experiencia.",
     detalle: [
-      "Un challenge con Kotlin Multiplatform: la misma app para Android e iOS, con la lógica y la interfaz compartidas.",
-      "Antes de comprarte algo, cargás cuánto cuesta y Capricho te dice cuánto pesa en tu sueldo y cómo afecta a tus metas de ahorro. También llevás tus gastos, tus metas y gastos compartidos en grupo, y una IA te arma una estrategia para llegar a cada meta.",
-      "Lo acompaña Capi, una mascota en pixel art con 11 estados de ánimo. Funciona sin conexión, usa Supabase como backend y tiene 149 tests.",
+      "Una red social, pero a beneficio de la gente: en vez de seguir famosos, seguís proyectos comunitarios y organizaciones. La estética es a lo Twitter, para que se sienta familiar.",
+      "En Descubrir buscás proyectos y los filtrás por área y tipo de asistencia (voluntariado, donación…). En el inicio ves lo que publican las organizaciones y otros voluntarios, con likes, comentarios y compartir. Tenés tu perfil con tus publicaciones y podés publicar con foto, personas etiquetadas y ubicación.",
+      "Es un prototipo: todo funciona con datos de prueba, sin backend. El foco está en la interfaz y en que la experiencia de uso sea buena.",
     ],
   },
+  {
+    id: "movil-paw-finder",
+    nombre: "Paw Finder",
+    type: "Proyecto en equipo · Android",
+    image: pawFinder,
+    galeria: galeria("paw-finder"),
+    git: "https://github.com/Gaburiiru/PawFinder",
+    tecnology: ["Kotlin", "Jetpack Compose", "Firebase", "Google Maps SDK", "Hilt", "CameraX"],
+    resumen: "Mascotas perdidas, avistadas y en adopción, en un mapa comunitario con las publicaciones de la zona.",
+    detalle: [
+      "Una app en equipo para la facultad: cada publicación es una mascota perdida, avistada o en adopción, con su ubicación en el mapa. Tocás un marcador y ves la publicación, con datos de la mascota y botones para ir hasta ahí o contactar a quien la publicó.",
+      "Para publicar sacás la foto con la cámara (CameraX), elegís el tipo y la fecha y completás los datos. Un detalle que nos gustó: el detalle se cierra girando el celular, con el giroscopio.",
+      "Por dentro: arquitectura hexagonal, inyección con Hilt, Firebase (Auth con email y Google, Firestore y Storage) y CI con ktlint y tests en cada PR.",
+      "El mapa de las capturas es ilustrativo: la clave de Google Maps del proyecto ya no existe. Lo demás es la app real.",
+    ],
+  },
+  {
+    id: "movil-cuida-tu-bolsillo",
+    nombre: "Cuida tu Bolsillo",
+    type: "App de cursada · Android",
+    image: cuidaTuBolsillo,
+    galeria: galeria("cuida-tu-bolsillo"),
+    git: null,
+    nota: "Proyecto de cursada · sin repo público",
+    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Canvas", "API de divisas"],
+    resumen: "Gastos e ingresos por categoría, con conversión de monedas y un gráfico de dona dibujado a mano.",
+    detalle: [
+      "Mi primera app con Kotlin y Jetpack Compose, hecha para una materia. Después de Games Break, fue el salto de XML a Compose y a los componentes de Material Design.",
+      "Registrás gastos e ingresos, los organizás en categorías con color y ves el total del mes en un gráfico de dona dibujado sobre Canvas. Podés cargar montos en dólares o euros: una API gratuita de cotizaciones los convierte a pesos. En Transacciones queda el historial de todo lo que hiciste.",
+      "La API de cotizaciones ya no responde, así que las capturas son de la app real con datos de ejemplo.",
+    ],
+  },
+  {
+    id: "movil-games-break",
+    nombre: "Games Break",
+    type: "Primera app nativa · Android",
+    image: gamesBreak,
+    galeria: galeria("games-break"),
+    git: "https://github.com/Gaburiiru/Mi-primera-APP-Movil",
+    tecnology: ["Java", "XML", "Activities / Fragments", "RecyclerView", "Glide"],
+    resumen: "Mi primera app nativa: comprás juegos y elegís con qué tienda pagar según la comisión y el cashback.",
+    detalle: [
+      "Mi primera app Android nativa, hecha con Java y vistas en XML. La idea: armás un carrito de juegos y antes de pagar elegís el intermediario (Steam, Epic Games, Nakama), viendo la comisión y el cashback de cada uno.",
+      "Tiene inicio de sesión y registro, un historial de compras, la biblioteca de juegos con buscador, el carrito, la recarga de saldo y la pantalla de pago. Todo con un CRUD completo.",
+      "Acá aprendí lo básico de Android: Activities y Fragments para navegar, RecyclerView para las listas y Glide para cargar las portadas.",
+    ],
+  },
+  {
+    id: "movil-keep-your-pets",
+    nombre: "Keep Your Pets",
+    type: "Mi primera app · Android",
+    image: keepYourPets,
+    galeria: galeria("keep-your-pets"),
+    git: null,
+    nota: "Hecha con bloques en App Inventor · sin repo",
+    tecnology: ["App Inventor / Kodular", "Programación en bloques", "Android"],
+    resumen: "Mi primera app: un carpincho tipo Tamagotchi que personalizás con las monedas de tus misiones. Hecha con bloques, en 2020.",
+    detalle: [
+      "La primera app que hice, en 2020, cuando arrancó la pandemia. No usa Kotlin ni Java: está armada con bloques en App Inventor, en una computadora con 1 GB de RAM y sin ninguna IA de por medio.",
+      "La idea era que estar encerrado no te dejara quieto: te asignás misiones diarias y estelares, y cada una que cumplís te da monedas. Con esas monedas, en la tienda, personalizás a tu mascota (un carpincho, claro): aspectos en el armario, escenarios y nuevas mascotas. Medio Tamagotchi, medio lista de tareas.",
+      "Años después, Capricho retoma la idea de una mascota que te acompaña. En 2026 volví a esta APK: se recargaba sola cada pocos segundos, porque el reloj de la pantalla de carga seguía sonando aunque no se viera. La parcheé directamente en la APK y ahora anda.",
+    ],
+  }
 ];
 
 export const proyectosWeb = [

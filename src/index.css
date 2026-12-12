@@ -488,3 +488,14 @@ body {
   .ascii-portrait canvas, .ascii-scan { transition: none; }
   .ascii-portrait.is-revealed img { animation: none; }
 }
+
+/* Fondo de la cabecera fija del modal en celular, para que el texto pase por debajo */
+.modal-header { background: rgba(13, 6, 30, 0.97); }
+@media (min-width: 768px) { .modal-header { background: transparent; } }
+/* Scroll discreto dentro del modal, en vez de la barra grande del sitio */
+.modal-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 43, 214, 0.45) transparent; }
+.modal-scroll::-webkit-scrollbar { width: 5px; }
+.modal-scroll::-webkit-scrollbar-track { background: transparent; }
+.modal-scroll::-webkit-scrollbar-thumb { background: rgba(255, 43, 214, 0.45); border-radius: 0; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

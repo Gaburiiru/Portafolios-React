@@ -139,65 +139,84 @@ function ProjectCard({ project, onOpen }) {
   );
 }
 
-/** Tira de capturas que se desliza con el dedo o con las flechas. */
-function Gallery({ project }) {
+/** Carrusel de capturas: una por vez, se desliza con el dedo o con las flechas. */
+function Carousel({ project }) {
   const strip = useRef(null);
-  const scrollBy = (direction) => {
+  const [index, setIndex] = useState(0);
+  const count = project.gallery.length;
+
+  const goTo = (i) => {
     const el = strip.current;
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+    if (el) el.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * el.clientWidth, behavior: "smooth" });
+  };
+  const syncIndex = () => {
+    const el = strip.current;
+    if (el) setIndex(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  if (project.gallery.length === 0) return null;
-
-  if (project.landscape) {
-    return (
-      <img
-        src={project.gallery[0]}
-        alt={`Captura de ${project.title}`}
-        className="w-full max-h-[60vh] object-contain bg-void/60"
-      />
-    );
-  }
+  if (count === 0) return null;
 
   return (
-    <div className="relative">
+    <div className="flex h-full flex-col">
       <div
         ref={strip}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 sm:px-16 py-2 pb-3 [scrollbar-width:thin] [scrollbar-color:#ff2bd6_transparent]"
+        onScroll={syncIndex}
+        className="no-scrollbar flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto"
       >
         {project.gallery.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt={`Captura ${i + 1} de ${project.title}`}
-            className="snap-center shrink-0 h-[52vh] max-h-[560px] min-h-[320px] aspect-[6/13] object-cover object-top rounded-2xl border-4 border-[#2a2d3a] bg-void"
-          />
+          <div key={src} className="flex h-full w-full shrink-0 snap-center items-center justify-center px-4 py-3">
+            <img
+              src={src}
+              alt={`Captura ${i + 1} de ${project.title}`}
+              draggable={false}
+              className={`max-h-full max-w-full object-contain ${
+                project.landscape ? "rounded-md" : "rounded-2xl border-4 border-[#2a2d3a]"
+              }`}
+            />
+          </div>
         ))}
       </div>
-      {project.gallery.length > 2 && (
-        <>
+      {count > 1 && (
+        <div className="flex shrink-0 items-center justify-center gap-3 pb-3">
           <button
             type="button"
-            onClick={() => scrollBy(-1)}
-            aria-label="Capturas anteriores"
-            className="btn btn-icon absolute left-3 top-1/2 -translate-y-1/2 hidden sm:inline-flex"
+            onClick={() => goTo(index - 1)}
+            disabled={index === 0}
+            aria-label="Captura anterior"
+            className="btn btn-icon btn-sm !h-8 !w-8 disabled:opacity-30"
           >
-            <FaChevronLeft />
+            <FaChevronLeft size={12} />
           </button>
+          <div className="flex items-center gap-1.5">
+            {project.gallery.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Ver la captura ${i + 1}`}
+                className={`h-1.5 transition-all ${i === index ? "w-5 bg-neonpink" : "w-1.5 bg-white/30 hover:bg-white/60"}`}
+              />
+            ))}
+          </div>
           <button
             type="button"
-            onClick={() => scrollBy(1)}
-            aria-label="Capturas siguientes"
-            className="btn btn-icon absolute right-3 top-1/2 -translate-y-1/2 hidden sm:inline-flex"
+            onClick={() => goTo(index + 1)}
+            disabled={index === count - 1}
+            aria-label="Captura siguiente"
+            className="btn btn-icon btn-sm !h-8 !w-8 disabled:opacity-30"
           >
-            <FaChevronRight />
+            <FaChevronRight size={12} />
           </button>
-        </>
+        </div>
       )}
     </div>
   );
 }
 
+/**
+ * Detalle de un proyecto. En escritorio entra en la pantalla sin scroll: el carrusel a la izquierda
+ * y el texto a la derecha. En celular ocupa toda la pantalla con la cabecera fija arriba.
+ */
 function ProjectModal({ project, onClose }) {
   const closeButton = useRef(null);
 
@@ -217,9 +236,11 @@ function ProjectModal({ project, onClose }) {
     };
   }, [onClose]);
 
+  const columns = project.landscape ? "minmax(0, 1.4fr) minmax(0, 1fr)" : "380px minmax(0, 1fr)";
+
   return createPortal(
     <div
-      className="fixed inset-0 z-[85] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6"
+      className="fixed inset-0 z-[85] flex items-center justify-center bg-black/80 backdrop-blur-sm md:p-6"
       onClick={onClose}
     >
       <div
@@ -227,45 +248,54 @@ function ProjectModal({ project, onClose }) {
         aria-modal="true"
         aria-labelledby="project-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="neon-card modal-panel w-full sm:max-w-5xl max-h-[92vh] overflow-y-auto"
+        className={`neon-card modal-panel w-full overflow-hidden md:w-[min(1120px,94vw)] ${
+          project.landscape ? "max-h-[100dvh] md:max-h-[88vh]" : "h-[100dvh] md:h-[min(720px,88vh)]"
+        }`}
       >
-        <div className="flex items-start justify-between gap-4 p-5 sm:p-8 pb-4 sm:pb-5">
-          <div>
-            {project.kind && (
-              <p className="font-mono text-[11px] text-neonpink/80 uppercase tracking-widest mb-1">{project.kind}</p>
-            )}
-            <h3 id="project-modal-title" className="font-display text-2xl sm:text-4xl font-bold text-white">
-              {project.title}
-            </h3>
-            {project.premio && (
-              <div className="mt-3">
-                <Premio text={project.premio} />
-              </div>
-            )}
-          </div>
-          <button ref={closeButton} type="button" onClick={onClose} aria-label="Cerrar" className="btn btn-icon shrink-0">
-            <FaTimes />
-          </button>
-        </div>
-
-        <Gallery project={project} />
-
-        <div className="grid gap-8 md:grid-cols-[1fr_240px] p-5 sm:p-8">
-          <div className="space-y-4 text-white/75 leading-relaxed">
-            {project.detail.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <div className="space-y-5">
-            <div>
-              <p className="tag-label text-xs mb-3">// STACK</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tecnology.map((t) => (
-                  <Badge key={t}>{t}</Badge>
-                ))}
-              </div>
+        <div
+          style={{ gridTemplateColumns: columns }}
+          className="modal-scroll flex h-full flex-col overflow-y-auto md:grid md:grid-rows-[auto_minmax(0,1fr)] md:overflow-hidden"
+        >
+          <header className="modal-header sticky top-0 z-10 flex shrink-0 items-start justify-between gap-4 px-5 py-4 md:static md:col-start-2 md:row-start-1 md:px-8 md:pb-4 md:pt-8">
+            <div className="min-w-0">
+              {project.kind && (
+                <p className="mb-1 font-mono text-[11px] uppercase tracking-widest text-neonpink/80">{project.kind}</p>
+              )}
+              <h3 id="project-modal-title" className="font-display text-2xl font-bold text-white md:text-4xl">
+                {project.title}
+              </h3>
+              {project.premio && (
+                <div className="mt-2">
+                  <Premio text={project.premio} />
+                </div>
+              )}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <button ref={closeButton} type="button" onClick={onClose} aria-label="Cerrar" className="btn btn-icon shrink-0">
+              <FaTimes />
+            </button>
+          </header>
+
+          <div
+            className={`shrink-0 bg-void/50 md:col-start-1 md:row-span-2 md:row-start-1 md:border-r md:border-neoncyan/15 ${
+              project.landscape ? "aspect-[16/10]" : "h-[62vh] md:h-full"
+            }`}
+          >
+            <Carousel project={project} />
+          </div>
+
+          <div className="modal-scroll px-5 pb-10 pt-5 md:col-start-2 md:row-start-2 md:overflow-y-auto md:px-8 md:pb-8 md:pt-0">
+            <div className="space-y-3 leading-relaxed text-white/75 md:text-[15px]">
+              {project.detail.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <p className="tag-label mb-3 mt-6 text-xs">// STACK</p>
+            <div className="flex flex-wrap gap-2">
+              {project.tecnology.map((t) => (
+                <Badge key={t}>{t}</Badge>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <ProjectLinks project={project} />
             </div>
           </div>
