@@ -120,6 +120,40 @@ export function SectionHeader({ index, title, subtitle }) {
   );
 }
 
+// Marcianito pixel art propio: cada fila es una línea de píxeles (X = cuerpo, o = ojo).
+const ALIEN = [
+  "...X....X.",
+  "....X..X..",
+  "..XXXXXX..",
+  ".XXXXXXXX.",
+  ".XXoXXoXX.",
+  ".XXXXXXXX.",
+  "..XXXXXX..",
+  "..X.XX.X..",
+  ".X......X.",
+];
+
+/** Marcianito retro en pixel art; el cuerpo toma el color del texto. */
+export function PixelAlien({ size = 16, eyeColor = "#05d9e8", className = "" }) {
+  const pixels = ALIEN.flatMap((row, y) =>
+    [...row].map((cell, x) => (cell === "." ? null : { x, y, eye: cell === "o" }))
+  ).filter(Boolean);
+  return (
+    <svg
+      width={size}
+      height={(size * ALIEN.length) / ALIEN[0].length}
+      viewBox={`0 0 ${ALIEN[0].length} ${ALIEN.length}`}
+      shapeRendering="crispEdges"
+      className={className}
+      aria-hidden
+    >
+      {pixels.map(({ x, y, eye }) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={eye ? eyeColor : "currentColor"} />
+      ))}
+    </svg>
+  );
+}
+
 /** Barras de ecualizador que laten; decorativas. */
 export function Equalizer({ bars = 5, className = "" }) {
   return (

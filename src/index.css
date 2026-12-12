@@ -377,3 +377,114 @@ body {
 .link-underline:hover::after {
   width: 100%;
 }
+
+/* ---------- Modal de proyecto ---------- */
+/* Mismo panel cortado que las tarjetas, pero sin el salto del hover y más opaco para leer encima. */
+.modal-panel {
+  --cut: 22px;
+  background: rgba(13, 6, 30, 0.92);
+}
+.modal-panel:hover {
+  transform: none;
+  border-color: rgba(5, 217, 232, 0.25);
+  box-shadow: none;
+}
+
+/* ---------- Terminal ---------- */
+.terminal-panel {
+  --cut: 18px;
+  background: rgba(10, 3, 22, 0.97);
+}
+/* El marcianito del botón flota apenas, como un sprite en reposo */
+.alien-bob { animation: alienBob 1.2s steps(2) infinite; }
+@keyframes alienBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alien-bob { animation: none; }
+}
+
+/* ---------- Retrato ASCII ---------- */
+/* La foto real queda debajo del canvas. Con mouse, el canvas se agujerea donde está el cursor;
+   al tocar, el canvas se recorta de arriba hacia abajo detrás de una línea de escaneo. */
+.ascii-portrait {
+  --mx: 50%;
+  --my: 40%;
+  --lens: 62px;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  cursor: crosshair;
+  background: #031310;
+  border: 2px solid rgba(43, 245, 198, 0.35);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  -webkit-tap-highlight-color: transparent;
+}
+.ascii-portrait:focus-visible { outline: 2px solid #f9f002; outline-offset: 3px; }
+.ascii-portrait img,
+.ascii-portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ascii-portrait img { object-fit: cover; user-select: none; }
+.ascii-portrait canvas {
+  background: #031310;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.ascii-portrait.is-hovering:not(.is-revealed) canvas {
+  -webkit-mask-image: radial-gradient(circle var(--lens) at var(--mx) var(--my), transparent 72%, #000 100%);
+  mask-image: radial-gradient(circle var(--lens) at var(--mx) var(--my), transparent 72%, #000 100%);
+}
+.ascii-portrait.is-revealed canvas { clip-path: inset(100% 0 0 0); }
+
+.ascii-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 3px;
+  background: #2bf5c6;
+  box-shadow: 0 0 12px #2bf5c6, 0 0 28px rgba(5, 217, 232, 0.8);
+  pointer-events: none;
+  transition: top 0.9s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.ascii-portrait.is-revealed .ascii-scan { top: calc(100% + 6px); }
+.ascii-portrait.is-revealed img { animation: photoGlitch 0.55s steps(5) 0.35s; }
+@keyframes photoGlitch {
+  0% { transform: translate(-4px, 0); filter: hue-rotate(90deg) saturate(2); clip-path: inset(12% 0 60% 0); }
+  25% { transform: translate(5px, 1px); filter: hue-rotate(-60deg); clip-path: inset(55% 0 15% 0); }
+  50% { transform: translate(-2px, -1px); filter: saturate(1.6); clip-path: inset(0 0 0 0); }
+  75% { transform: translate(2px, 0); filter: hue-rotate(30deg); }
+  100% { transform: none; filter: none; clip-path: inset(0 0 0 0); }
+}
+
+.ascii-lens {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: calc(var(--lens) * 2);
+  height: calc(var(--lens) * 2);
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid rgba(43, 245, 198, 0.8);
+  box-shadow: 0 0 16px rgba(43, 245, 198, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.ascii-portrait.is-hovering:not(.is-revealed) .ascii-lens { opacity: 1; }
+
+/* El texto de ayuda cambia según el dispositivo tenga mouse o no */
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-hover { display: none; }
+  .hint-touch { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ascii-portrait canvas, .ascii-scan { transition: none; }
+  .ascii-portrait.is-revealed img { animation: none; }
+}

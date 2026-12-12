@@ -90,74 +90,109 @@ export const experiencia = [
   },
 ];
 
+// Capturas de cada app para la galería del modal: src/assets/proyectos/galeria/<proyecto>/01.jpg, 02.jpg...
+const galerias = import.meta.glob("../assets/proyectos/galeria/*/*.jpg", { eager: true, import: "default" });
+const galeria = (carpeta) =>
+  Object.keys(galerias)
+    .filter((ruta) => ruta.includes(`/galeria/${carpeta}/`))
+    .sort()
+    .map((ruta) => galerias[ruta]);
+
+// En el orden en que los fui haciendo
 export const proyectosMovil = [
   {
-    id: "movil-capricho",
-    nombre: "Capricho",
-    tecnology: ["Kotlin Multiplatform", "Compose Multiplatform", "Supabase", "Clean Architecture", "IA"],
-    type: "Challenge · Android + iOS",
-    image: capricho,
-    url: null,
-    git: "https://github.com/Gaburiiru/capricho",
-    description:
-      "Finanzas sin culpa: antes de darte un gusto te dice cuánto pesa en tu sueldo y en tus metas. Código compartido Android/iOS, estrategia de ahorro con IA, modo sin conexión, una mascota pixel art con 11 estados de ánimo y 149 tests.",
+    id: "movil-games-break",
+    nombre: "Games Break",
+    type: "Primera app · Android",
+    image: gamesBreak,
+    galeria: galeria("games-break"),
+    git: "https://github.com/Gaburiiru/Mi-primera-APP-Movil",
+    tecnology: ["Java", "XML", "Activities / Fragments", "RecyclerView", "Glide"],
+    resumen: "Mi primera app Android: comprás juegos y elegís con qué tienda pagar según la comisión y el cashback.",
+    detalle: [
+      "Fue mi primera app Android, hecha con Java y vistas en XML. La idea: armás un carrito de juegos y antes de pagar elegís el intermediario (Steam, Epic Games, Nakama), viendo la comisión y el cashback de cada uno.",
+      "Tiene inicio de sesión y registro, un historial de compras, la biblioteca de juegos con buscador, el carrito, la recarga de saldo y la pantalla de pago. Todo con un CRUD completo.",
+      "Acá aprendí lo básico de Android: Activities y Fragments para navegar, RecyclerView para las listas y Glide para cargar las portadas.",
+    ],
   },
   {
-    id: "movil-melodya",
-    nombre: "Melodya",
-    tecnology: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Corrutinas / Flow", "Retrofit"],
-    type: "Proyecto final · Android",
-    image: melodya,
-    url: null,
+    id: "movil-cuida-tu-bolsillo",
+    nombre: "Cuida tu Bolsillo",
+    type: "App de cursada · Android",
+    image: cuidaTuBolsillo,
+    galeria: galeria("cuida-tu-bolsillo"),
     git: null,
-    nota: "Repo privado del equipo · lo muestro en una entrevista",
-    premio: "Premio al mejor proyecto de transferencia tecnológica",
-    description:
-      "Proyecto final en equipo: una plataforma para crear canciones con inteligencia artificial a partir de una idea. Tiene versiones Android, iOS y web; estas capturas son del cliente Android nativo, en el que trabajo: arquitectura en capas, sesión cifrada, reproducción en segundo plano, notificaciones y CI con lint y tests.",
+    nota: "Proyecto de cursada · sin repo público",
+    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Canvas", "API de divisas"],
+    resumen: "Gastos e ingresos por categoría, con conversión de monedas y un gráfico de dona dibujado a mano.",
+    detalle: [
+      "Mi primera app con Kotlin y Jetpack Compose, hecha para una materia. Después de Games Break, fue el salto de XML a Compose y a los componentes de Material Design.",
+      "Registrás gastos e ingresos, los organizás en categorías con color y ves el total del mes en un gráfico de dona dibujado sobre Canvas. Podés cargar montos en dólares o euros: una API gratuita de cotizaciones los convierte a pesos. En Transacciones queda el historial de todo lo que hiciste.",
+      "La API de cotizaciones ya no responde, así que las capturas son de la app real con datos de ejemplo.",
+    ],
+  },
+  {
+    id: "movil-paw-finder",
+    nombre: "Paw Finder",
+    type: "Proyecto en equipo · Android",
+    image: pawFinder,
+    galeria: galeria("paw-finder"),
+    git: "https://github.com/Gaburiiru/PawFinder",
+    tecnology: ["Kotlin", "Jetpack Compose", "Firebase", "Google Maps SDK", "Hilt", "CameraX"],
+    resumen: "Mascotas perdidas, avistadas y en adopción, en un mapa comunitario con las publicaciones de la zona.",
+    detalle: [
+      "Una app en equipo para la facultad: cada publicación es una mascota perdida, avistada o en adopción, con su ubicación en el mapa. Tocás un marcador y ves la publicación, con datos de la mascota y botones para ir hasta ahí o contactar a quien la publicó.",
+      "Para publicar sacás la foto con la cámara (CameraX), elegís el tipo y la fecha y completás los datos. Un detalle que nos gustó: el detalle se cierra girando el celular, con el giroscopio.",
+      "Por dentro: arquitectura hexagonal, inyección con Hilt, Firebase (Auth con email y Google, Firestore y Storage) y CI con ktlint y tests en cada PR.",
+      "El mapa de las capturas es ilustrativo: la clave de Google Maps del proyecto ya no existe. Lo demás es la app real.",
+    ],
   },
   {
     id: "movil-solidar",
     nombre: "Solidar",
-    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
     type: "Prototipo · Android",
     image: solidar,
-    url: null,
+    galeria: galeria("solidar"),
     git: "https://github.com/Gaburiiru/Solidar",
-    description:
-      "Una red social para proyectos comunitarios, con un estilo a lo Twitter: descubrís proyectos por área y tipo de ayuda, seguís a organizaciones y publicás lo que hacés como voluntario. Es un prototipo con datos de prueba, sin backend: el foco está en la interfaz y la experiencia de uso.",
+    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
+    resumen: "Una red social para proyectos comunitarios, con estilo a lo Twitter. Prototipo centrado en la experiencia.",
+    detalle: [
+      "Una red social, pero a beneficio de la gente: en vez de seguir famosos, seguís proyectos comunitarios y organizaciones. La estética es a lo Twitter, para que se sienta familiar.",
+      "En Descubrir buscás proyectos y los filtrás por área y tipo de asistencia (voluntariado, donación…). En el inicio ves lo que publican las organizaciones y otros voluntarios, con likes, comentarios y compartir. Tenés tu perfil con tus publicaciones y podés publicar con foto, personas etiquetadas y ubicación.",
+      "Es un prototipo: todo funciona con datos de prueba, sin backend. El foco está en la interfaz y en que la experiencia de uso sea buena.",
+    ],
   },
   {
-    id: "movil-1",
-    nombre: "Games Break",
-    tecnology: ["Java", "XML", "Activities / Fragments", "RecyclerView", "Glide"],
-    type: "APK · Android",
-    image: gamesBreak,
-    url: "https://drive.google.com/file/d/1SHjqRbxYYgpaTtYnFtmHPxdteRPBECZS/view?usp=sharing",
-    git: "https://github.com/Gaburiiru/Mi-primera-APP-Movil",
-    description:
-      "App para elegir intermediario de pago en tus compras. Login + CRUD completo, navegación con Activities y Fragments, listados con RecyclerView y carga de imágenes con Glide.",
-  },
-  {
-    id: "movil-2",
-    nombre: "Cuida tu Bolsillo",
-    tecnology: ["Kotlin", "Jetpack Compose", "Canvas", "API de divisas"],
-    type: "App nativa · Android",
-    image: cuidaTuBolsillo,
-    url: null,
+    id: "movil-melodya",
+    nombre: "Melodya",
+    type: "Proyecto final · Android",
+    image: melodya,
+    galeria: galeria("melodya"),
     git: null,
-    description:
-      "Control y análisis de finanzas personales: registrás, categorizás y visualizás ingresos/egresos con gráficos de torta/dona renderizados sobre Canvas. Manejo multimoneda con API externa y persistencia local sin depender de conexión.",
+    nota: "Repo privado del equipo · lo muestro en una entrevista",
+    premio: "Premio al mejor proyecto de transferencia tecnológica",
+    tecnology: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Corrutinas / Flow", "Retrofit"],
+    resumen: "Crear canciones con inteligencia artificial a partir de una idea. Proyecto final, premiado.",
+    detalle: [
+      "Nuestro proyecto final de la tecnicatura: una plataforma para crear canciones con inteligencia artificial a partir de una idea. Ganó el premio al mejor proyecto de transferencia tecnológica.",
+      "Tiene versiones Android, iOS y web. Yo trabajo en el cliente Android nativo, que es el de estas capturas: armás la canción sumando elementos (composición, estilo, voz, audio…), la escuchás, la guardás en tu biblioteca y la compartís en la comunidad.",
+      "Por dentro: arquitectura en capas sin framework de inyección, sesión cifrada con el Keystore, reproducción en segundo plano, notificaciones, eventos en tiempo real y CI con lint y tests en cada PR. Los cambios se planifican con especificaciones (OpenSpec) antes de programarlos.",
+    ],
   },
   {
-    id: "movil-3",
-    nombre: "Paw Finder",
-    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Firebase", "Google Maps SDK"],
-    type: "App nativa · Android",
-    image: pawFinder,
-    url: null,
-    git: "https://github.com/Gaburiiru/PawFinder",
-    description:
-      "Búsqueda, reporte y reunificación de mascotas perdidas por geolocalización en tiempo real, con mapa interactivo comunitario. Firebase (Auth, Firestore, Storage) como backend, cámara y permisos de ubicación en runtime.",
+    id: "movil-capricho",
+    nombre: "Capricho",
+    type: "Challenge · Android + iOS",
+    image: capricho,
+    galeria: galeria("capricho"),
+    git: "https://github.com/Gaburiiru/capricho",
+    tecnology: ["Kotlin Multiplatform", "Compose Multiplatform", "Supabase", "Clean Architecture", "IA"],
+    resumen: "Finanzas sin culpa: antes de darte un gusto, te dice cuánto pesa en tu sueldo y en tus metas.",
+    detalle: [
+      "Un challenge con Kotlin Multiplatform: la misma app para Android e iOS, con la lógica y la interfaz compartidas.",
+      "Antes de comprarte algo, cargás cuánto cuesta y Capricho te dice cuánto pesa en tu sueldo y cómo afecta a tus metas de ahorro. También llevás tus gastos, tus metas y gastos compartidos en grupo, y una IA te arma una estrategia para llegar a cada meta.",
+      "Lo acompaña Capi, una mascota en pixel art con 11 estados de ánimo. Funciona sin conexión, usa Supabase como backend y tiene 149 tests.",
+    ],
   },
 ];
 
