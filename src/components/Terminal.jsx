@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FaTerminal, FaTimes } from "react-icons/fa";
+import { FaTimes } from "react-icons/fa";
 import { personal } from "../data/content";
+import { PixelAlien } from "./Shared";
 
 const JOKES = [
   "¿Por qué el programador se quedó sin batería? Porque dejó el debugger corriendo toda la noche.",
@@ -200,20 +201,21 @@ export default function Terminal() {
         aria-label="Abrir la terminal"
         className="fixed bottom-5 right-5 z-40 btn btn-sm btn-primary"
       >
-        <FaTerminal size={14} />
+        <PixelAlien size={18} eyeColor="#05d9e8" className="alien-bob" />
         <span className="hidden sm:inline">abrí la terminal</span>
         <kbd className="hidden sm:inline bg-void/25 px-1 text-[10px]">~</kbd>
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6">
-          <div className="w-full sm:max-w-lg bg-void border border-neoncyan/40 sm:rounded-xl shadow-neon overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-neoncyan/20 bg-panel/60">
-              <p className="font-mono text-xs text-neoncyan tracking-widest">
+          <div className="neon-card modal-panel terminal-panel w-full sm:max-w-lg overflow-hidden">
+            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-neoncyan/20 bg-panel/60">
+              <p className="flex items-center gap-2.5 font-mono text-xs text-neoncyan tracking-widest">
+                <PixelAlien size={20} eyeColor="#f9f002" className="text-neonpink" />
                 GABO_TERMINAL — v1.0
               </p>
-              <button onClick={() => setOpen(false)} aria-label="Cerrar" className="text-white/60 hover:text-neonpink">
-                <FaTimes />
+              <button onClick={() => setOpen(false)} aria-label="Cerrar" className="btn btn-icon btn-sm !w-8 !h-8">
+                <FaTimes size={12} />
               </button>
             </div>
 

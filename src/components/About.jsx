@@ -2,22 +2,20 @@ import React from "react";
 import { SectionHeader } from "./Shared";
 import { perfil } from "../data/content";
 import yo from "../assets/yo.jpg";
+import AsciiPortrait from "./AsciiPortrait";
 
 export default function About() {
   return (
     <section id="sobre" className="relative max-w-6xl mx-auto px-5 py-20 sm:py-28">
       <SectionHeader index={1} subtitle="SOBRE MI" title="QUIÉN SOY" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-start">
-        <div className="relative mx-auto lg:mx-0 w-56 sm:w-64">
+      <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 items-start">
+        <div className="relative mx-auto lg:mx-0 w-64 sm:w-80">
           <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-neoncyan via-neonpurple to-neonpink opacity-40 blur-lg" />
-          <img
-            src={yo}
-            alt="Foto de Gabriel Ricardes"
-            className="relative rounded-2xl border-2 border-neoncyan/40 grayscale hover:grayscale-0 transition duration-500 w-full object-cover aspect-[4/5]"
-          />
+          <AsciiPortrait src={yo} alt="Foto de Gabriel Ricardes" />
           <p className="mt-3 text-center font-mono text-[11px] text-neoncyan/70 tracking-widest">
-            GABRIEL_R.JPG © {new Date().getFullYear()}
+            <span className="hint-hover">&gt; PASÁ EL CURSOR · CLIC PARA DESCIFRAR</span>
+            <span className="hint-touch">&gt; TOCÁ LA FOTO PARA DESCIFRARLA</span>
           </p>
         </div>
 
