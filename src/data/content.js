@@ -125,7 +125,7 @@ export const proyectosMovil = [
     git: null,
     nota: "Repo privado del equipo · lo muestro en una entrevista",
     premio: "Premio al mejor proyecto de transferencia tecnológica",
-    tecnology: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Corrutinas / Flow", "Retrofit"],
+    tecnology: ["Kotlin", "Jetpack Compose", "Clean Architecture", "Corrutinas / Flow", "Retrofit", "OkHttp", "kotlinx.serialization", "Socket.IO", "Media3", "Coil", "WorkManager", "Navigation Compose", "Material 3", "Android Keystore", "JUnit 5", "MockWebServer", "GitHub Actions"],
     resumen: "Crear canciones con inteligencia artificial a partir de una idea. Proyecto final, premiado.",
     detalle: [
       "Nuestro proyecto final de la tecnicatura: una plataforma para crear canciones con inteligencia artificial a partir de una idea. Ganó el premio al mejor proyecto de transferencia tecnológica.",
@@ -140,7 +140,7 @@ export const proyectosMovil = [
     image: solidar,
     galeria: galeria("solidar"),
     git: "https://github.com/Gaburiiru/Solidar",
-    tecnology: ["Kotlin", "Jetpack Compose", "Navigation Compose", "ViewModel", "UI/UX"],
+    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Navigation Compose", "ViewModel", "Coil", "Media3", "kotlinx.serialization", "UI/UX"],
     resumen: "Una red social para proyectos comunitarios, con estilo a lo Twitter. Prototipo centrado en la experiencia.",
     detalle: [
       "Una red social, pero a beneficio de la gente: en vez de seguir famosos, seguís proyectos comunitarios y organizaciones. La estética es a lo Twitter, para que se sienta familiar.",
@@ -155,7 +155,7 @@ export const proyectosMovil = [
     image: pawFinder,
     galeria: galeria("paw-finder"),
     git: "https://github.com/Gaburiiru/PawFinder",
-    tecnology: ["Kotlin", "Jetpack Compose", "Firebase", "Google Maps SDK", "Hilt", "CameraX"],
+    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Firebase", "Google Maps SDK", "Dagger Hilt", "CameraX", "Coil", "DataStore", "Lottie"],
     resumen: "Mascotas perdidas, avistadas y en adopción, en un mapa comunitario con las publicaciones de la zona.",
     detalle: [
       "Una app en equipo para la facultad: cada publicación es una mascota perdida, avistada o en adopción, con su ubicación en el mapa. Tocás un marcador y ves la publicación, con datos de la mascota y botones para ir hasta ahí o contactar a quien la publicó.",
@@ -172,7 +172,7 @@ export const proyectosMovil = [
     galeria: galeria("cuida-tu-bolsillo"),
     git: null,
     nota: "Proyecto de cursada · sin repo público",
-    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Canvas", "API de divisas"],
+    tecnology: ["Kotlin", "Jetpack Compose", "Material 3", "Canvas", "MPAndroidChart", "Corrutinas / StateFlow", "API de divisas"],
     resumen: "Gastos e ingresos por categoría, con conversión de monedas y un gráfico de dona dibujado a mano.",
     detalle: [
       "Mi primera app con Kotlin y Jetpack Compose, hecha para una materia. Después de Games Break, fue el salto de XML a Compose y a los componentes de Material Design.",
@@ -187,12 +187,12 @@ export const proyectosMovil = [
     image: gamesBreak,
     galeria: galeria("games-break"),
     git: "https://github.com/Gaburiiru/Mi-primera-APP-Movil",
-    tecnology: ["Java", "XML", "Activities / Fragments", "RecyclerView", "Glide"],
+    tecnology: ["Kotlin", "XML", "Activities / Fragments", "RecyclerView", "Glide", "Material Components", "ThreeTenABP"],
     resumen: "Mi primera app nativa: comprás juegos y elegís con qué tienda pagar según la comisión y el cashback.",
     detalle: [
-      "Mi primera app Android nativa, hecha con Java y vistas en XML. La idea: armás un carrito de juegos y antes de pagar elegís el intermediario (Steam, Epic Games, Nakama), viendo la comisión y el cashback de cada uno.",
+      "Mi primera app Android nativa, hecha con Kotlin y vistas en XML. La idea: armás un carrito de juegos y antes de pagar elegís el intermediario (Steam, Epic Games, Nakama), viendo la comisión y el cashback de cada uno.",
       "Tiene inicio de sesión y registro, un historial de compras, la biblioteca de juegos con buscador, el carrito, la recarga de saldo y la pantalla de pago. Todo con un CRUD completo.",
-      "Acá aprendí lo básico de Android: Activities y Fragments para navegar, RecyclerView para las listas y Glide para cargar las portadas.",
+      "Acá aprendí lo básico de Android: Activities y Fragments para navegar, RecyclerView para las listas y Glide para cargar las portadas desde internet.",
     ],
   },
   {
@@ -204,11 +204,11 @@ export const proyectosMovil = [
     git: null,
     nota: "Hecha con bloques en App Inventor · sin repo",
     tecnology: ["App Inventor / Kodular", "Programación en bloques", "Android"],
-    resumen: "Mi primera app: un carpincho tipo Tamagotchi que personalizás con las monedas de tus misiones. Hecha con bloques, en 2020.",
+    resumen: "Mi primera app: un carpincho tipo Tamagotchi que personalizás cumpliendo misiones. Hecha con bloques en 2020.",
     detalle: [
-      "La primera app que hice, en 2020, cuando arrancó la pandemia. No usa Kotlin ni Java: está armada con bloques en App Inventor, en una computadora con 1 GB de RAM y sin ninguna IA de por medio.",
-      "La idea era que estar encerrado no te dejara quieto: te asignás misiones diarias y estelares, y cada una que cumplís te da monedas. Con esas monedas, en la tienda, personalizás a tu mascota (un carpincho, claro): aspectos en el armario, escenarios y nuevas mascotas. Medio Tamagotchi, medio lista de tareas.",
-      "Años después, Capricho retoma la idea de una mascota que te acompaña. En 2026 volví a esta APK: se recargaba sola cada pocos segundos, porque el reloj de la pantalla de carga seguía sonando aunque no se viera. La parcheé directamente en la APK y ahora anda.",
+      "La primera app que hice, en 2020, cuando arrancó la pandemia. La armé con bloques en App Inventor, sin Kotlin ni Java, en una computadora con 1 GB de RAM y cuando todavía no existían las IA para programar.",
+      "La idea era que estar encerrado no te limitara: te asignás misiones diarias y estelares, y cada una que cumplís te da monedas para personalizar a tu mascota, un carpincho: aspectos en el armario, escenarios y nuevas mascotas. Medio Tamagotchi, medio lista de tareas.",
+      "La dejo como punto de partida: es mi primera APK, con los errores y los recursos que tenía en ese momento. Al lado de las de arriba se ve cómo fue creciendo mi criterio de UI y UX.",
     ],
   }
 ];
